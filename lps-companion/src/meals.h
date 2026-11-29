@@ -14,6 +14,9 @@ typedef struct { uint8_t row, picture; const char *en, *fr, *enPortion, *frPorti
 extern const MealCard MEAL_DECK[MEAL_CARD_COUNT];
 extern const uint8_t MEAL_ROW_FIRST[MEAL_ROW_COUNT + 1]; /* first card of each row, then the end */
 const char *meal_row_name(unsigned row, int language);
+/* CSV / file identifier (English): the Extra row stays "Blank" so v1.16
+ * PicoCalc and DOS exports stay byte-identical (LPS117-FEAT01-CHG01). */
+const char *meal_row_id(unsigned row);
 /* 1-based place in the order of play, 0 when the card is still in the deck. */
 unsigned meal_play_position(const State *s, unsigned card);
 /* Plays a card, or puts a played card back (later plays move up one place). */

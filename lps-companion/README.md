@@ -2,7 +2,7 @@
 
 **English** | [Francais](#lps-companion-pour-ms-dos)
 
-A full port of [LPS Companion v1.15](https://github.com/TME520/LPS-Companion-PicoCalc) (PicoCalc) to real-mode 16-bit MS-DOS, now at **v1.16**
+A full port of [LPS Companion v1.15](https://github.com/TME520/LPS-Companion-PicoCalc) (PicoCalc) to real-mode 16-bit MS-DOS, now at **v1.17**
 for Intel **8088**-class PCs with **640 KB** conventional memory. Keyboard only
 (no mouse). Text mode **80×25** (content laid out in 40 columns, same as the
 Companion). Data lives under `C:\LPS\` by default and uses the **same**
@@ -15,7 +15,7 @@ The screen is the full **80×25** text mode (no 43/50-line modes). Home is two p
 
 Long texts (the rosary prayers) wrap at spaces, never inside a word; a word longer than the 80-column line is cut (LPS-DOS-115-CHG03c). Highlighted bars no longer blink on CGA, EGA or VGA: at start-up the program makes attribute bit 7 mean "bright background" (INT 10h AX=1003h on EGA/VGA, the 3D8h mode register on CGA), and on exit it restores the blink setting and the cursor shape, and leaves the last screen without bit 7. The five palettes keep their colours; their bars are now the bright shade of the text colour (orange stays brown).
 
-As in PicoCalc v1.12, XP and keepsakes no longer appear on any screen (LPS-DOS-115-CHG01). The line under the title bar shows the long date and ISO week of the viewed day, for example **Sunday 8 November 2026 (week 45)** / **Dimanche 8 Novembre 2026 (semaine 45)**; it stays blank for an undated day. On the Daily Review (LPS116-FEAT02-CHG03) that line uses the full date in the language in use, for example **Monday 16 November 2026 - Week 47** / **Lundi 16 novembre 2026 - Semaine 47** (weekday capitalised, French month in lowercase, no leading zero, week number only). The longest form, **Mercredi 30 septembre 2026 - Semaine 40**, is 39 characters and fits the CGA 40-column fold. Other screens keep the v1.15 wording. Under that date (LPS116-FEAT02-CHG04) the Daily Review lists the title **DAILY REVIEW**, the day's actual weight as **Actual weight: 81.200 Kg** (or **-- Kg** if none), then **KANBAN** and each focused card on its own line (**No focused card** if none), a blank line, then **MEAL PLANNER** with **Drinks: 3/6**, **Food: 4/8**, **Blank: 1/2** (played/total in the row; the deck has 6, 8 and 2 cards) and **Next: Light Cheese Wrap (Tea)** — the first unplayed Food card in deck order, then the first unplayed Drink in parentheses, using the planner's names, or **--** / **(--)** when a row is exhausted — then **ACTIVITIES** and one ticked activity per line (**No activity** if none). Kanban is omitted on an archived day; the meal lines then show **--**, because the save does not keep the deck per day. When the list is longer than the 21 content rows (LPS116-FEAT02-CHG05), **Up/Down** move one line and do not wrap; **Left/Right** (as in v1.15), **PgUp** and **PgDn** move a page, and **Home** / **End** jump to the ends. A CP437 arrow at the right of the first or last content row marks that more text sits above (↑) or below (↓); there is no marker when everything fits. The footer reads **Up/Down: scroll** and the visible range only while scrolling is possible, and keeps **Esc back**. Opening the review starts at the top; TAB and SPACE overlays come back to the same place on today. An archived day (LPS116-FEAT02-CHG06) has a third menu entry, **3 Daily review**, which opens that day's review (full date, archive banner, that day's weight, no KANBAN, meal lines **--**, frozen activity names). Esc returns to the archived-day menu with the cursor on that entry. TAB and SPACE stay on the review and show the read-only notice, as on the other archived screens and on PicoCalc v1.15. XP is still banked in `SAVE_A`/`SAVE_B` so old and new saves stay compatible, and the ICS description keeps an empty `XP:` line, byte for byte like the PicoCalc.
+As in PicoCalc v1.12, XP and keepsakes no longer appear on any screen (LPS-DOS-115-CHG01). The line under the title bar shows the long date and ISO week of the viewed day, for example **Sunday 8 November 2026 (week 45)** / **Dimanche 8 Novembre 2026 (semaine 45)**; it stays blank for an undated day. On the Daily Review (LPS116-FEAT02-CHG03) that line uses the full date in the language in use, for example **Monday 16 November 2026 - Week 47** / **Lundi 16 novembre 2026 - Semaine 47** (weekday capitalised, French month in lowercase, no leading zero, week number only). The longest form, **Mercredi 30 septembre 2026 - Semaine 40**, is 39 characters and fits the CGA 40-column fold. Other screens keep the v1.15 wording. Under that date (LPS116-FEAT02-CHG04) the Daily Review lists the title **DAILY REVIEW**, the day's actual weight as **Actual weight: 81.200 Kg** (or **-- Kg** if none), then **KANBAN** and each focused card on its own line (**No focused card** if none), a blank line, then **MEAL PLANNER** with **Drinks: 3/6**, **Food: 4/8**, **Extra: 1/3** (played/total in the row; the deck has 6, 8 and 3 cards) and **Next: Light Cheese Wrap (Tea)** — the first unplayed Food card in deck order, then the first unplayed Drink in parentheses, using the planner's names, or **--** / **(--)** when a row is exhausted — then **ACTIVITIES** and one ticked activity per line (**No activity** if none). Kanban is omitted on an archived day; the meal lines then show **--**, because the save does not keep the deck per day. When the list is longer than the 21 content rows (LPS116-FEAT02-CHG05), **Up/Down** move one line and do not wrap; **Left/Right** (as in v1.15), **PgUp** and **PgDn** move a page, and **Home** / **End** jump to the ends. A CP437 arrow at the right of the first or last content row marks that more text sits above (↑) or below (↓); there is no marker when everything fits. The footer reads **Up/Down: scroll** and the visible range only while scrolling is possible, and keeps **Esc back**. Opening the review starts at the top; TAB and SPACE overlays come back to the same place on today. An archived day (LPS116-FEAT02-CHG06) has a third menu entry, **3 Daily review**, which opens that day's review (full date, archive banner, that day's weight, no KANBAN, meal lines **--**, frozen activity names). Esc returns to the archived-day menu with the cursor on that entry. TAB and SPACE stay on the review and show the read-only notice, as on the other archived screens and on PicoCalc v1.15. XP is still banked in `SAVE_A`/`SAVE_B` so old and new saves stay compatible, and the ICS description keeps an empty `XP:` line, byte for byte like the PicoCalc.
 
 As in PicoCalc v1.12, the notepad is gone (LPS-DOS-115-CHG02) and the Home menu is renumbered **0 Date, 1 Activities, 2 Weight tracker, 3 Kanban, 4 Christian Rosary, 5 Daily review, 6 Config, 7 Reminders, 8 Timer, 9 Close the day**; an archived day offered **1 Activities, 2 Weight tracker**. Since LPS-DOS-115-CHG10 Config has left the menu (TAB opens it) and the entries are **0–8**, and since LPS-DOS-115-CHG11 only the entries checked in Config > Activities are shown, as on the PicoCalc v1.15.
 
@@ -61,7 +61,7 @@ The JSON saves, the ICS files and the weight CSV are the same bytes on the PicoC
 
 ### Meal Planner (LPS-DOS-115-CHG07)
 
-As on the PicoCalc v1.14/v1.15, **Space on Home** opens the Meal Planner: a deck of 16 cards in three rows, **Drinks** (6), **Food** (8) and **Blank** (2). On a colour EGA or VGA screen the planner switches to EGA graphics (640×350, 16 colours) and shows each card with the original card illustrations from the PicoCalc (`assets/meal_deck_sheet1.png` and `meal_deck_sheet2.png`, the same files), its name and portion. The rest of the screen keeps the text layout and the user's palette colour.
+As on the PicoCalc v1.14/v1.15, **Space on Home** opens the Meal Planner: a deck of 17 cards in three rows, **Drinks** (6), **Food** (8) and **Extra** (3). On a colour EGA or VGA screen the planner switches to EGA graphics (640×350, 16 colours) and shows each card with the original card illustrations from the PicoCalc (`assets/meal_deck_sheet1.png` and `meal_deck_sheet2.png`, the same files), its name and portion. The rest of the screen keeps the text layout and the user's palette colour.
 
 - **Left/Right** change card, **Up/Down** change row; both wrap. **Enter** plays the card (it turns grey and shows **PLAYED #n**, its place in the played order) or puts a played card back. **Space** or **Esc** returns to Home in text mode, with the blink setting, cursor and colours restored. On an archived day Space shows the read-only notice.
 - The played order is the PicoCalc's `"meals":{"played":[…]}` in the save, byte for byte (tested with a save written by the PicoCalc's own code, `tests/fixtures/picocalc_meals.jsn`). DOS writes the save when the planner closes, like its other screens; the PicoCalc writes after each play. Closing the day starts a new deck, as on the PicoCalc.
@@ -201,7 +201,7 @@ The CGA planner now shows the card pictures, converted from the user's own sheet
   - The table (52 bytes) is read when the planner opens.
   - A picture is read the first time its card shows, its sum is checked, and it is kept in far memory (3.75 KB each, at most 49 KB) until the planner closes.
   - `MEALS.DAT` is not read on CGA, and `MEALSCGA.DAT` is not read on EGA.
-- **Fallback:** if `MEALSCGA.DAT` is missing, damaged, or a picture fails its sum, the planner stays in CGA graphics. The card shows the dotted empty frame (and *~ Blank ~* on Blank cards), and row 23 says *MEALSCGA.DAT missing: no pictures* or *MEALSCGA.DAT damaged: no pictures* (FR: *MEALSCGA.DAT absent : pas d'images*, *MEALSCGA.DAT abîmé : pas d'images*). Both messages fit the 40-column row.
+- **Fallback:** if `MEALSCGA.DAT` is missing, damaged, or a picture fails its sum, the planner stays in CGA graphics. The card shows the dotted empty frame (and *~ Extra ~* on Extra cards), and row 23 says *MEALSCGA.DAT missing: no pictures* or *MEALSCGA.DAT damaged: no pictures* (FR: *MEALSCGA.DAT absent : pas d'images*, *MEALSCGA.DAT abîmé : pas d'images*). Both messages fit the 40-column row.
 - **Speed on an 8088** (DOSBox `machine=cga`, `cputype=8086`, `cycles=fixed 300`):
 
   | Action | Time |
@@ -225,7 +225,7 @@ The CGA planner now shows the card pictures, converted from the user's own sheet
 On EGA a played card turns grey through the palette registers, without moving a pixel. Mode 04h has only one 4-colour palette for the whole screen, so the CGA greys the card another way.
 
 - **Checkerboard:** every other pixel of the whole card (border, header band, picture, name and ribbon) becomes colour 0, the background. The card reads as faded, like the EGA grey, and its colours still show. Colour 0 is the theme background, so the card fades towards blue with the Blue theme and towards black with the others.
-- **PLAYED #n / JOUÉE #n** sits in the middle of the picture on a solid box (colour 0 inside a yellow frame), so it stays sharp over the checkerboard. On a Blank card without `MEALSCGA.DAT`, *~ Blank ~* moves up to make room for it.
+- **PLAYED #n / JOUÉE #n** sits in the middle of the picture on a solid box (colour 0 inside a yellow frame), so it stays sharp over the checkerboard. On an Extra card without `MEALSCGA.DAT`, *~ Extra ~* moves up to make room for it.
 - **Fast:** colour 0 is `00` in video memory, so greying is one AND per word. The mask is fixed for each line parity (`CCCCh` on even lines, `3333h` on odd ones; `lps_cga_grey_mask` in `wrap.c`, host-tested). The card is 22 words wide and 136 lines tall: 2,992 word ANDs, about one 55 ms timer tick on an 8088.
   - Playing the card on screen only greys what is there and adds the box. It no longer redraws the card, so it is faster than in CHG14.
   - Showing a card that is already played (moving onto it, coming back from Config) draws it, then greys it.
@@ -282,6 +282,18 @@ When the list is longer than the 21 content rows, **Up/Down** move one line and 
 
 An archived day has a third menu entry, **3 Daily review** / **3 Revue journalière** (PicoCalc v1.15 still has only 1–2). That review shows the archived day's full date, the archive banner, that day's weight, no KANBAN section, meal lines **--** (including **Next: --** / **Prochain : --**), and the frozen activity names (orphans as the archive shows them). Esc returns to the archived-day menu with the cursor on that entry. TAB and SPACE stay on the review and show the read-only notice. A per-day meal snapshot is postponed, so the meal lines of an archived day are always **--**, even if cards were played before the day was closed.
 
+### Version 1.17 (LPS117-CHG04)
+
+The title bar and the start-up banner read **LPS COMPANION v1.17**.
+
+**Changes in v1.17:**
+
+- **Extra label** (LPS117-FEAT01-CHG01): the meal-card row that was labelled **Blank** on screen is now **Extra** in English and French (planner header **Extra n/3**, Daily Review **Extra: x/3** / **Extra : x/3**, text-mode card **~  Extra  ~**, CGA fallback **~ Extra ~**). The weight-tracker wording **Blank = not recorded** / **Vide = non renseigné** is unchanged.
+- **Extra bitmap** (LPS117-FEAT01-CHG02): the word on the grey ribbon of the existing blank-card picture is now **Extra**, in the same style (initial capital, centred). The 13 pictures and the file sizes of `MEALS.DAT` and `MEALSCGA.DAT` are unchanged.
+- **Third Extra card** (LPS117-FEAT02-CHG03): the deck has 17 cards — **Drinks** (6), **Food** (8) and **Extra** (3), one Extra per meal. The new card sits at index 16, right after the two existing Extra cards, and reuses the same picture. Down from the last Food card lands on Extra 3/3. The Daily Review still has three counter lines; the 68-line worst case is unchanged.
+
+**Save compatibility.** The file identifier stays **Blank** in the Meal Planner CSV (category and card name; an empty portion). The JSON save stays at schema 2 and still writes only indices in `"meals":{"played":[…]}`. A v1.16 save loads in v1.17 with the third Extra unplayed; resaving without playing that card is byte-identical to v1.16. A save with the third Extra played (index 16 in `"played"`) is valid in v1.17, but **DOS v1.16 and PicoCalc v1.16 reject it** (`SAVE_DAMAGED`, writes blocked). Update both machines together. The PicoCalc port of these changes is next.
+
 
 ## Requirements
 
@@ -306,7 +318,7 @@ An archived day has a third menu entry, **3 Daily review** / **3 Revue journali�
 | Kanban 24 tasks TODO/DOING/DONE | Yes |
 | Kanban focus (F, `*` marker, `"focus":true` in JSON) | Yes (LPS116-FEAT01; PicoCalc v1.15 reads the save and drops the key on resave) |
 | Christian Rosary (4 modes, FR/EN) | Yes (French accents in CP437) |
-| Daily review | Yes (v1.16 layout, ISO week, scroll, archive entry 3; LPS116-FEAT02) |
+| Daily review | Yes (v1.16 layout, ISO week, scroll, archive entry 3; Extra n/3 since v1.17; LPS116-FEAT02) |
 | Config language EN/FR + 5 palettes, opened with TAB | Yes (text attributes; LPS-DOS-115-CHG10) |
 | Home entries shown/hidden (Config > Activities, `"homeHidden"`) | Yes (LPS-DOS-115-CHG10/CHG11) |
 | TAB/SPACE from every screen (Config, Meal Planner) | Yes (LPS-DOS-115-CHG09) |
@@ -317,7 +329,7 @@ An archived day has a third menu entry, **3 Daily review** / **3 Revue journali�
 | Dual A/B JSON save (`SAVE_A/B.JSN`, schema 2) + CRC | Yes (read **and** write, PicoCalc-compatible) |
 | `SAVE_A/B.BIN` v1–v6 migration | Yes (read once; `.BIN` files left untouched) |
 | ICS + weights CSV byte-compatible | Yes |
-| Meal Planner (16 cards, Space, card pictures, played cards greyed) | Yes (LPS-DOS-115-CHG07, EGA graphics; CGA 320×200, LPS-DOS-115-CHG13, with dithered pictures from LPS-DOS-115-CHG14 and greyed played cards from LPS-DOS-115-CHG15; text mode on mono screens) |
+| Meal Planner (17 cards, Space, card pictures, played cards greyed) | Yes (LPS-DOS-115-CHG07, EGA graphics; CGA 320×200, LPS-DOS-115-CHG13, with dithered pictures from LPS-DOS-115-CHG14 and greyed played cards from LPS-DOS-115-CHG15; text mode on mono screens) |
 | Meal Planner CSV `EXPORT\MPYYMMDD.CSV` byte-compatible | Yes (LPS-DOS-115-CHG08, same name as the PicoCalc) |
 
 ## Build
@@ -486,7 +498,7 @@ Fixes kept in this tree:
   (`-k4096`), which is what `make dos` passes
 - Video: detect MDA vs CGA via BIOS equipment word + mode `0Fh`; use **B000**
   or **B800** accordingly; only set mode `03h`/`07h` if not already text
-- Early BIOS teletype banner (`LPS COMPANION v1.16` since LPS116-CHG07) before dirs / UI
+- Early BIOS teletype banner (`LPS COMPANION v1.17` since LPS117-CHG04) before dirs / UI
 - Soft FP (`-fpc`) — no 8087 required
 - **`HELLO.EXE`** (built with `make hello`): tiny BIOS-only smoke test (prints mode / equipment)
 
@@ -668,6 +680,7 @@ byte-compatible with the firmware.
 - Meal Planner pictures are checked with a 32-bit sum instead of a CRC-32 (8088 speed). On CGA the planner is in 320×200 graphics with 4-colour dithered pictures (LPS-DOS-115-CHG14); a played card is greyed out by a checkerboard of the background colour, with PLAYED #n on a solid box (LPS-DOS-115-CHG15), where the EGA uses grey palette registers. Without colour EGA or CGA it is in text mode.
 - No low-battery warning (no such hardware). Config has no "SD import" entry: the DOS disk **is** the storage.
 - On an archived day the Daily Review has no KANBAN section and the meal lines show **--**; a per-day meal snapshot is postponed (LPS116-FEAT02). PicoCalc v1.15 still has only **1 Activities, 2 Weight tracker** on that menu; DOS v1.16 adds **3 Daily review**.
+- A save that has played the third Extra (index 16 in `"played"`) is rejected by DOS v1.16 and PicoCalc v1.16 (`SAVE_DAMAGED`, writes blocked). Without that card played, the save stays byte-identical to v1.16. The file identifier remains **Blank**. The PicoCalc port of v1.17 is next (LPS117-CHG04).
 
 ## Captures
 
@@ -679,7 +692,7 @@ PNG screenshots under `captures/`, raw DOSBox grabs of v1.16 at 8088 speed (`cpu
 # LPS Companion pour MS-DOS
 
 Port complet de [LPS Companion v1.15](https://github.com/TME520/LPS-Companion-PicoCalc)
-vers MS-DOS 16 bits (8088, 640 Ko), désormais en **v1.16**, clavier uniquement, mode texte 80×25.
+vers MS-DOS 16 bits (8088, 640 Ko), désormais en **v1.17**, clavier uniquement, mode texte 80×25.
 Memes formats `SAVE_A/B.JSN` (sauvegarde JSON, schema 2), ICS et CSV que le firmware PicoCalc v1.13 et suivants.
 
 Seul le nom du fichier ICS differe de la PicoCalc (LPS-DOS-115-CHG02c) : `EXPORT\YYYYMMDD.ICS`, par exemple `EXPORT\20260917.ICS`, au lieu de `YYYY-MM-DD_LPS-Companion.ics`. DOS ne garde que des noms 8.3 et coupait le nom long en `YYYY-MM-.ICS` : tous les jours d'un mois ecrasaient le meme fichier. Le contenu ne change pas, et les anciens fichiers deja dans `EXPORT\` restent en place. Sous Linux, un disque FAT affiche en general ces noms en majuscules : un lecteur qui ne cherche que `*.ics` ne les voit pas.
@@ -690,7 +703,7 @@ L'ecran utilise tout le mode texte **80×25**. L'accueil a deux volets : le menu
 
 Les textes longs (prières du rosaire) passent à la ligne entre les mots, jamais au milieu d'un mot ; un mot plus long que la ligne de 80 colonnes est coupé (LPS-DOS-115-CHG03c). Les barres en surbrillance ne clignotent plus sur CGA, EGA ou VGA : au démarrage, le bit 7 de l'attribut devient « fond clair » (INT 10h AX=1003h sur EGA/VGA, registre 3D8h sur CGA) ; en quittant, le programme rétablit le clignotement et la forme du curseur, et laisse le dernier écran sans bit 7. Les cinq palettes gardent leurs couleurs ; leurs barres prennent la teinte claire de la couleur du texte (l'orange reste brun).
 
-Comme sur la PicoCalc v1.12, l'XP et les souvenirs n'apparaissent plus sur aucun ecran (LPS-DOS-115-CHG01). La ligne sous la barre de titre affiche la date longue et la semaine ISO du jour affiche, par exemple **Dimanche 8 Novembre 2026 (semaine 45)** ; elle reste vide pour un jour sans date. Sur la revue journalière (LPS116-FEAT02-CHG03), cette ligne utilise la date complète dans la langue en cours, par exemple **Lundi 16 novembre 2026 - Semaine 47** / **Monday 16 November 2026 - Week 47** (jour capitalisé, mois français en minuscules, pas de zéro initial, numéro de semaine seulement). La forme la plus longue, **Mercredi 30 septembre 2026 - Semaine 40**, fait 39 caractères et tient dans le pliage CGA 40 colonnes. Les autres écrans gardent la formulation v1.15. Sous cette date (LPS116-FEAT02-CHG04), la revue journalière affiche le titre **REVUE JOURNALIÈRE**, le poids effectif du jour **Poids effectif : 81.200 Kg** (ou **-- Kg** s'il manque), puis **KANBAN** et chaque carte en focus sur une ligne (**Aucune carte en focus** s'il n'y en a pas), une ligne vide, puis **PLANIFICATEUR DE REPAS** avec **Boissons : 3/6**, **Nourriture : 4/8**, **Blank : 1/2** (jouées/total dans la rangée ; le paquet a 6, 8 et 2 cartes) et **Prochain : Wrap fromage léger (Thé)** — la première carte Nourriture non jouée dans l'ordre du paquet, puis la première Boisson entre parenthèses, avec les noms du planificateur, ou **--** / **(--)** si une rangée est épuisée — puis **ACTIVITÉS** et une activité cochée par ligne (**Aucune activité** s'il n'y en a pas). Le Kanban est omis sur un jour archivé ; les lignes de repas y affichent **--**, car la sauvegarde ne garde pas le paquet par jour. Quand la liste dépasse les 21 lignes utiles (LPS116-FEAT02-CHG05), **Haut/Bas** avancent d'une ligne sans boucler ; **Gauche/Droite** (comme en v1.15), **PgUp** et **PgDn** sautent une page, et **Début** / **Fin** vont aux extrémités. Une flèche CP437 à droite de la première ou de la dernière ligne utile indique qu'il reste du texte au-dessus (↑) ou en dessous (↓) ; pas de repère quand tout tient. Le pied affiche **Haut/Bas : défiler** et la plage visible seulement si le défilement est possible, et garde **Échap retour**. Ouvrir la revue revient en haut ; les calques TAB et ESPACE reviennent au même endroit pour le jour en cours. Un jour archivé (LPS116-FEAT02-CHG06) a une troisième entrée de menu, **3 Revue journalière**, qui ouvre la revue de ce jour (date complète, bandeau d'archive, poids du jour, pas de KANBAN, lignes de repas **--**, noms d'activités figés). Échap ramène au menu du jour archivé, curseur sur cette entrée. TAB et ESPACE restent sur la revue et affichent l'avis de lecture seule, comme sur les autres écrans d'archive et sur la PicoCalc v1.15. L'XP reste enregistree dans `SAVE_A`/`SAVE_B` pour la compatibilite, et la description ICS garde une ligne `XP:` vide, comme sur la PicoCalc.
+Comme sur la PicoCalc v1.12, l'XP et les souvenirs n'apparaissent plus sur aucun ecran (LPS-DOS-115-CHG01). La ligne sous la barre de titre affiche la date longue et la semaine ISO du jour affiche, par exemple **Dimanche 8 Novembre 2026 (semaine 45)** ; elle reste vide pour un jour sans date. Sur la revue journalière (LPS116-FEAT02-CHG03), cette ligne utilise la date complète dans la langue en cours, par exemple **Lundi 16 novembre 2026 - Semaine 47** / **Monday 16 November 2026 - Week 47** (jour capitalisé, mois français en minuscules, pas de zéro initial, numéro de semaine seulement). La forme la plus longue, **Mercredi 30 septembre 2026 - Semaine 40**, fait 39 caractères et tient dans le pliage CGA 40 colonnes. Les autres écrans gardent la formulation v1.15. Sous cette date (LPS116-FEAT02-CHG04), la revue journalière affiche le titre **REVUE JOURNALIÈRE**, le poids effectif du jour **Poids effectif : 81.200 Kg** (ou **-- Kg** s'il manque), puis **KANBAN** et chaque carte en focus sur une ligne (**Aucune carte en focus** s'il n'y en a pas), une ligne vide, puis **PLANIFICATEUR DE REPAS** avec **Boissons : 3/6**, **Nourriture : 4/8**, **Extra : 1/3** (jouées/total dans la rangée ; le paquet a 6, 8 et 3 cartes) et **Prochain : Wrap fromage léger (Thé)** — la première carte Nourriture non jouée dans l'ordre du paquet, puis la première Boisson entre parenthèses, avec les noms du planificateur, ou **--** / **(--)** si une rangée est épuisée — puis **ACTIVITÉS** et une activité cochée par ligne (**Aucune activité** s'il n'y en a pas). Le Kanban est omis sur un jour archivé ; les lignes de repas y affichent **--**, car la sauvegarde ne garde pas le paquet par jour. Quand la liste dépasse les 21 lignes utiles (LPS116-FEAT02-CHG05), **Haut/Bas** avancent d'une ligne sans boucler ; **Gauche/Droite** (comme en v1.15), **PgUp** et **PgDn** sautent une page, et **Début** / **Fin** vont aux extrémités. Une flèche CP437 à droite de la première ou de la dernière ligne utile indique qu'il reste du texte au-dessus (↑) ou en dessous (↓) ; pas de repère quand tout tient. Le pied affiche **Haut/Bas : défiler** et la plage visible seulement si le défilement est possible, et garde **Échap retour**. Ouvrir la revue revient en haut ; les calques TAB et ESPACE reviennent au même endroit pour le jour en cours. Un jour archivé (LPS116-FEAT02-CHG06) a une troisième entrée de menu, **3 Revue journalière**, qui ouvre la revue de ce jour (date complète, bandeau d'archive, poids du jour, pas de KANBAN, lignes de repas **--**, noms d'activités figés). Échap ramène au menu du jour archivé, curseur sur cette entrée. TAB et ESPACE restent sur la revue et affichent l'avis de lecture seule, comme sur les autres écrans d'archive et sur la PicoCalc v1.15. L'XP reste enregistree dans `SAVE_A`/`SAVE_B` pour la compatibilite, et la description ICS garde une ligne `XP:` vide, comme sur la PicoCalc.
 
 Comme sur la PicoCalc v1.12, le bloc notes disparait (LPS-DOS-115-CHG02) et le menu d'accueil est renumerote : **0 Date, 1 Activites, 2 Suivi du poids, 3 Kanban, 4 Rosaire chretien, 5 Revue journaliere, 6 Config, 7 Rappels, 8 Minuteur, 9 Terminer le jour**. Un jour archive proposait **1 Activites, 2 Suivi du poids**. Depuis LPS-DOS-115-CHG10, Config a quitte le menu (TAB l'ouvre) et les entrees vont de **0 a 8**, et depuis LPS-DOS-115-CHG11 seules les entrees cochees dans Config > Activites sont affichees, comme sur la PicoCalc v1.15.
 
@@ -747,7 +760,7 @@ Les sauvegardes JSON, les ICS et le CSV des poids sont les mêmes octets sur la 
 
 ### Planificateur de repas (LPS-DOS-115-CHG07)
 
-Comme sur la PicoCalc v1.14/v1.15, **Espace sur l'accueil** ouvre le planificateur de repas : un paquet de 16 cartes en trois rangées, **Boissons** (6), **Nourriture** (8) et **Blank** (2). Sur un écran EGA ou VGA couleur, le planificateur passe en graphisme EGA (640×350, 16 couleurs) et montre chaque carte avec les illustrations d'origine de la PicoCalc (`assets/meal_deck_sheet1.png` et `meal_deck_sheet2.png`, les mêmes fichiers), son nom et sa portion. Le reste de l'écran garde la mise en page texte et la couleur de la palette choisie.
+Comme sur la PicoCalc v1.14/v1.15, **Espace sur l'accueil** ouvre le planificateur de repas : un paquet de 17 cartes en trois rangées, **Boissons** (6), **Nourriture** (8) et **Extra** (3). Sur un écran EGA ou VGA couleur, le planificateur passe en graphisme EGA (640×350, 16 couleurs) et montre chaque carte avec les illustrations d'origine de la PicoCalc (`assets/meal_deck_sheet1.png` et `meal_deck_sheet2.png`, les mêmes fichiers), son nom et sa portion. Le reste de l'écran garde la mise en page texte et la couleur de la palette choisie.
 
 - **Gauche/Droite** changent de carte, **Haut/Bas** de rangée ; les deux bouclent. **Entrée** joue la carte (elle passe en gris et affiche **JOUÉE #n**, son rang dans l'ordre joué) ou remet une carte jouée. **Espace** ou **Échap** revient à l'accueil en mode texte, avec clignotement, curseur et couleurs rétablis. Sur un jour archivé, Espace affiche l'avis de lecture seule.
 - L'ordre joué est celui de la PicoCalc, `"meals":{"played":[…]}` dans la sauvegarde, octet pour octet (testé avec une sauvegarde écrite par le code de la PicoCalc, `tests/fixtures/picocalc_meals.jsn`). DOS écrit la sauvegarde en quittant le planificateur, comme ses autres écrans ; la PicoCalc écrit après chaque carte. Terminer le jour remet le paquet à neuf, comme sur la PicoCalc.
@@ -859,7 +872,7 @@ Le planificateur CGA affiche maintenant les images des cartes, converties depuis
   - La table (52 octets) est lue à l'ouverture du planificateur.
   - Une image est lue la première fois que sa carte s'affiche, sa somme est vérifiée, et elle reste en mémoire lointaine (3,75 Ko chacune, 49 Ko au plus) jusqu'à la fermeture du planificateur.
   - `MEALS.DAT` n'est pas lu en CGA, et `MEALSCGA.DAT` n'est pas lu en EGA.
-- **Repli :** si `MEALSCGA.DAT` manque, est abîmé, ou si une image a une mauvaise somme, le planificateur reste en graphique CGA. La carte montre le cadre vide en pointillés (et *~ Blank ~* sur les cartes Blank), et la ligne 23 indique *MEALSCGA.DAT absent : pas d'images* ou *MEALSCGA.DAT abîmé : pas d'images*. Les deux messages tiennent sur la ligne de 40 colonnes.
+- **Repli :** si `MEALSCGA.DAT` manque, est abîmé, ou si une image a une mauvaise somme, le planificateur reste en graphique CGA. La carte montre le cadre vide en pointillés (et *~ Extra ~* sur les cartes Extra), et la ligne 23 indique *MEALSCGA.DAT absent : pas d'images* ou *MEALSCGA.DAT abîmé : pas d'images*. Les deux messages tiennent sur la ligne de 40 colonnes.
 - **Vitesse sur 8088** (DOSBox `machine=cga`, `cputype=8086`, `cycles=fixed 300`) :
 
   | Action | Temps |
@@ -881,7 +894,7 @@ Le planificateur CGA affiche maintenant les images des cartes, converties depuis
 En EGA, une carte jouée passe en gris par les registres de palette, sans toucher un pixel. Le mode 04h n'a qu'une palette de 4 couleurs pour tout l'écran : le CGA grise la carte autrement.
 
 - **Damier :** un pixel sur deux de toute la carte (bord, bandeau, image, nom et ruban) prend la couleur 0, celle du fond. La carte paraît estompée, comme le gris EGA, et ses couleurs restent visibles. La couleur 0 est le fond du thème : la carte s'estompe vers le bleu avec le thème Bleu, vers le noir avec les autres.
-- **JOUÉE #n / PLAYED #n** est au milieu de l'image sur un cadre plein (couleur 0 dans un cadre jaune) : il reste net sur le damier. Sur une carte Blank sans `MEALSCGA.DAT`, *~ Blank ~* remonte pour lui laisser la place.
+- **JOUÉE #n / PLAYED #n** est au milieu de l'image sur un cadre plein (couleur 0 dans un cadre jaune) : il reste net sur le damier. Sur une carte Extra sans `MEALSCGA.DAT`, *~ Extra ~* remonte pour lui laisser la place.
 - **Rapide :** la couleur 0 vaut `00` en mémoire vidéo, donc griser coûte un ET par mot. Le masque est fixe selon la parité de la ligne (`CCCCh` sur les lignes paires, `3333h` sur les impaires ; `lps_cga_grey_mask` dans `wrap.c`, testé sur l'hôte). La carte fait 22 mots de large sur 136 lignes : 2 992 ET, environ un tic d'horloge de 55 ms sur 8088.
   - Jouer la carte affichée ne fait que griser ce qui est là et ajouter le cadre. La carte n'est plus redessinée : c'est plus rapide qu'en CHG14.
   - Afficher une carte déjà jouée (en y allant, en revenant de Config) la dessine puis la grise.
@@ -936,6 +949,18 @@ Quand la liste dépasse les 21 lignes utiles, **Haut/Bas** avancent d'une ligne 
 
 Un jour archivé a une troisième entrée de menu, **3 Revue journalière** / **3 Daily review** (la PicoCalc v1.15 n'a toujours que 1–2). Cette revue montre la date complète de ce jour, le bandeau d'archive, le poids du jour, pas de section KANBAN, les lignes de repas en **--** (y compris **Prochain : --** / **Next: --**), et les noms d'activités figés (orphelins comme l'archive les affiche). Échap ramène au menu du jour archivé, curseur sur cette entrée. TAB et ESPACE restent sur la revue et affichent l'avis de lecture seule. Une sauvegarde des repas par jour est reportée, donc les lignes de repas d'un jour archivé sont toujours **--**, même si des cartes ont été jouées avant la clôture.
 
+### Version 1.17 (LPS117-CHG04)
+
+La barre de titre et la bannière de démarrage affichent **LPS COMPANION v1.17**.
+
+**Changements de la v1.17 :**
+
+- **Libellé Extra** (LPS117-FEAT01-CHG01) : la rangée de cartes affichée **Blank** à l'écran s'appelle désormais **Extra** en français et en anglais (en-tête du planificateur **Extra n/3**, Revue **Extra : x/3** / **Extra: x/3**, carte en mode texte **~  Extra  ~**, repli CGA **~ Extra ~**). Le suivi du poids **Vide = non renseigné** / **Blank = not recorded** ne change pas.
+- **Image Extra** (LPS117-FEAT01-CHG02) : le mot sur le ruban gris de l'illustration existante est maintenant **Extra**, dans le même style (capitale initiale, centré). Les 13 images et les tailles de `MEALS.DAT` et `MEALSCGA.DAT` restent les mêmes.
+- **Troisième carte Extra** (LPS117-FEAT02-CHG03) : le paquet a 17 cartes — **Boissons** (6), **Nourriture** (8) et **Extra** (3), une Extra par repas. La nouvelle carte est l'indice 16, juste après les deux Extra déjà là, et reprend la même image. Bas depuis la dernière carte Nourriture arrive sur Extra 3/3. La Revue a toujours trois lignes de compteurs ; le pire cas de 68 lignes ne change pas.
+
+**Compatibilité des sauvegardes.** L'identifiant fichier reste **Blank** dans le CSV du planificateur (catégorie et nom de carte ; portion vide). La sauvegarde JSON reste au schéma 2 et n'écrit toujours que des indices dans `"meals":{"played":[…]}`. Une sauvegarde v1.16 s'ouvre en v1.17 avec la troisième Extra non jouée ; une resauvegarde sans jouer cette carte est identique à l'octet près à la v1.16. Une sauvegarde où la troisième Extra a été jouée (indice 16 dans `"played"`) est valide en v1.17, mais **DOS v1.16 et PicoCalc v1.16 la refusent** (`SAVE_DAMAGED`, écritures bloquées). Mettre à jour les deux machines ensemble. Le port PicoCalc de ces changements vient ensuite.
+
 
 ## Configuration requise
 
@@ -970,7 +995,7 @@ Un jour archivé a une troisième entrée de menu, **3 Revue journalière** / **
 | Double sauvegarde JSON A/B (`SAVE_A/B.JSN`, schéma 2) + CRC | Oui (lecture **et** écriture, compatible PicoCalc) |
 | Migration `SAVE_A/B.BIN` v1 à v6 | Oui (lus une fois ; les `.BIN` restent intacts) |
 | ICS + CSV des poids identiques octet pour octet | Oui |
-| Planificateur de repas (16 cartes, Espace, images, cartes jouées grisées) | Oui (LPS-DOS-115-CHG07, graphique EGA ; CGA 320×200, LPS-DOS-115-CHG13, images tramées depuis LPS-DOS-115-CHG14, cartes jouées grisées depuis LPS-DOS-115-CHG15 ; mode texte sur écran mono) |
+| Planificateur de repas (17 cartes, Espace, images, cartes jouées grisées) | Oui (LPS-DOS-115-CHG07, graphique EGA ; CGA 320×200, LPS-DOS-115-CHG13, images tramées depuis LPS-DOS-115-CHG14, cartes jouées grisées depuis LPS-DOS-115-CHG15 ; mode texte sur écran mono) |
 | CSV du planificateur `EXPORT\MPYYMMDD.CSV` identique octet pour octet | Oui (LPS-DOS-115-CHG08, même nom que sur la PicoCalc) |
 
 ## Book 8088 / materiel reel
@@ -1082,6 +1107,7 @@ Depuis LPS-DOS-115-CHG03b, le segment DGROUP de 64 Ko (donnees proches + pile) p
   cloturant le jour ou en quittant (**Q**), pas a chaque modification ; apres
   l'ecriture, DOS verifie le CRC-32 seulement, sans tout relire (vitesse 8088).
 - Sur un jour archivé, la Revue journalière n'a pas de section KANBAN et les lignes de repas affichent **--** ; une sauvegarde des repas par jour est reportée (LPS116-FEAT02). La PicoCalc v1.15 n'a toujours que **1 Activités, 2 Suivi du poids** sur ce menu ; DOS v1.16 ajoute **3 Revue journalière**.
+- Une sauvegarde où la troisième Extra a été jouée (indice 16 dans `"played"`) est refusée par DOS v1.16 et PicoCalc v1.16 (`SAVE_DAMAGED`, écritures bloquées). Sans cette carte jouée, la sauvegarde reste identique à l'octet près à la v1.16. L'identifiant fichier reste **Blank**. Le port PicoCalc de la v1.17 vient ensuite (LPS117-CHG04).
 
 ## Captures
 

@@ -4,8 +4,8 @@
 #include <stdlib.h>
 #include <string.h>
 
-/* The PicoCalc's MealDeck, in the user's order: 6 drinks, 8 foods, 2 Blank;
- * duplicates are separate cards. */
+/* The PicoCalc's MealDeck, in the user's order: 6 drinks, 8 foods, 3 Extra
+ * (LPS117-FEAT02-CHG03); duplicates are separate cards. File ids stay Blank. */
 const MealCard MEAL_DECK[MEAL_CARD_COUNT]={
     {MEAL_DRINKS,MP_LATTE,"Coffee (Latte)","Café (Latte)","1 mug","1 tasse"},
     {MEAL_DRINKS,MP_BLACK,"Coffee (Black)","Café (Noir)","1 cup","1 tasse"},
@@ -22,15 +22,23 @@ const MealCard MEAL_DECK[MEAL_CARD_COUNT]={
     {MEAL_FOOD,MP_ORANGE,"Orange","Orange","1 medium","1 moyenne"},
     {MEAL_FOOD,MP_SOUP,"Soup","Soupe","1 bowl","1 bol"},
     {MEAL_BLANK,MP_BLANK,"Blank","Blank","?","?"},
+    {MEAL_BLANK,MP_BLANK,"Blank","Blank","?","?"},
     {MEAL_BLANK,MP_BLANK,"Blank","Blank","?","?"}
 };
-const uint8_t MEAL_ROW_FIRST[MEAL_ROW_COUNT+1]={0,6,14,16};
+const uint8_t MEAL_ROW_FIRST[MEAL_ROW_COUNT+1]={0,6,14,17};
 
 const char *meal_row_name(unsigned row, int language){
-    static const char *const en[MEAL_ROW_COUNT]={"Drinks","Food","Blank"};
-    static const char *const fr[MEAL_ROW_COUNT]={"Boissons","Nourriture","Blank"};
+    /* LPS117-FEAT01-CHG01: on-screen label Extra (FR and EN). The file
+     * identifier stays "Blank" (meal_row_id, MEAL_DECK English names). */
+    static const char *const en[MEAL_ROW_COUNT]={"Drinks","Food","Extra"};
+    static const char *const fr[MEAL_ROW_COUNT]={"Boissons","Nourriture","Extra"};
     if(row>=MEAL_ROW_COUNT) row=MEAL_BLANK;
     return language==LANG_FR?fr[row]:en[row];
+}
+const char *meal_row_id(unsigned row){
+    static const char *const id[MEAL_ROW_COUNT]={"Drinks","Food","Blank"};
+    if(row>=MEAL_ROW_COUNT) row=MEAL_BLANK;
+    return id[row];
 }
 /* ---- Meal Planner CSV (LPS-DOS-115-CHG08), line for line the PicoCalc's
  * lps_companion.cpp mealCsvName / writeCsvField / writeMealCsv and main.cpp
@@ -70,7 +78,7 @@ size_t meal_csv_text(const State *s, char *out, size_t cap){
     for(i=0;i<s->mealCount&&ok;++i){
         const MealCard *card=&MEAL_DECK[s->meals[i]<MEAL_CARD_COUNT?s->meals[i]:0];
         char number[8]; sprintf(number,"%u,",i+1);
-        ok=append(out,cap,&u,number,strlen(number))&&meal_csv_field(out,cap,&u,meal_row_name(card->row,LANG_EN))
+        ok=append(out,cap,&u,number,strlen(number))&&meal_csv_field(out,cap,&u,meal_row_id(card->row))
             &&append(out,cap,&u,",",1)&&meal_csv_field(out,cap,&u,card->en)&&append(out,cap,&u,",",1)
             &&meal_csv_field(out,cap,&u,card->row==MEAL_BLANK?"":card->enPortion)&&append(out,cap,&u,"\r\n",2);
     }
@@ -87,7 +95,7 @@ int meal_csv_export(const char *export_dir, const State *s){
         f=fopen(path,"rb"); if(!f) return 1;
         fclose(f);
     }
-    /* Built in the far export buffer and written at once: 16 lines of small
+    /* Built in the far export buffer and written at once: a full deck of small
      * fwrite calls took 144 ms at 8088 speed. */
     n=meal_csv_text(s,lps_buf->ics,sizeof(lps_buf->ics));
     f=fopen(path,"wb"); if(!f) return 0;
