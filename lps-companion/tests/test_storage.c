@@ -1307,7 +1307,7 @@ static void check_meal_planner(const char *dir){
     hw=plat_host_create(0); app_init(app,hw); app_start(app); assert(app_screen(app)==SCR_HOME);
     /* SPACE from Home; no graphics on the host: the text card. */
     app_key(app,' '); assert(app_screen(app)==SCR_MEAL_PLANNER);
-    assert(row_has(hw,3,"MEAL PLANNER") && row_has(hw,4,"Drinks 1/6") && row_has(hw,4,"16/16 left"));
+    assert(row_has(hw,3,"MEAL PLANNER") && row_has(hw,4,"Drinks 1/6") && row_has(hw,4,"17/17 left"));
     assert(row_has(hw,7,"Drinks") && plat_host_rev(hw,7,38) && !plat_host_rev(hw,7,20) && text_card_shows(hw,"Coffee (Latte)","1 mug"));
     assert(row_has(hw,21,"No EGA/CGA colour screen: Meal Planner in text mode") && row_has(hw,22,"<- -> Card   Up/Down Row"));
     assert(row_has(hw,24,"Enter:Play  Space/Esc:Back") && !row_has(hw,3,"PLAYED"));
@@ -1316,20 +1316,22 @@ static void check_meal_planner(const char *dir){
     app_key(app,KEY_RIGHT); assert(row_has(hw,4,"Drinks 1/6"));
     app_key(app,KEY_DOWN); assert(row_has(hw,4,"Food 1/8") && text_card_shows(hw,"Light Cheese Wrap","1 wrap"));
     app_key(app,KEY_LEFT); assert(row_has(hw,4,"Food 8/8") && text_card_shows(hw,"Soup","1 bowl"));
-    app_key(app,KEY_DOWN); assert(row_has(hw,4,"Extra 2/2") && row_has(hw,13,"~  Extra  ~") && !row_has(hw,14,"["));
+    app_key(app,KEY_DOWN); assert(row_has(hw,4,"Extra 3/3") && row_has(hw,13,"~  Extra  ~") && !row_has(hw,14,"["));
+    app_key(app,KEY_LEFT); assert(row_has(hw,4,"Extra 2/3"));
     app_key(app,KEY_DOWN); assert(row_has(hw,4,"Drinks 2/6") && text_card_shows(hw,"Coffee (Black)","1 cup"));
-    app_key(app,KEY_UP); assert(row_has(hw,4,"Extra 2/2"));
+    app_key(app,KEY_UP); assert(row_has(hw,4,"Extra 2/3"));
     app_key(app,KEY_UP); assert(row_has(hw,4,"Food 2/8"));
     app_key(app,KEY_UP); assert(row_has(hw,4,"Drinks 2/6"));
     {   unsigned c, k; static const int keys[4]={KEY_LEFT,KEY_RIGHT,KEY_UP,KEY_DOWN};
         for(c=0;c<MEAL_CARD_COUNT;c++) for(k=0;k<4;k++){ unsigned to=meal_move(c,keys[k]); assert(to<MEAL_CARD_COUNT); }
-        assert(meal_move(5,KEY_RIGHT)==0 && meal_move(6,KEY_LEFT)==13 && meal_move(13,KEY_DOWN)==15 && meal_move(15,KEY_DOWN)==1 && meal_move(0,KEY_UP)==14 && meal_move(12,KEY_UP)==5);
+        assert(meal_move(5,KEY_RIGHT)==0 && meal_move(6,KEY_LEFT)==13 && meal_move(13,KEY_DOWN)==16 && meal_move(15,KEY_DOWN)==1 && meal_move(16,KEY_DOWN)==2 && meal_move(0,KEY_UP)==14 && meal_move(5,KEY_UP)==16 && meal_move(12,KEY_UP)==5);
+        assert(meal_move(14,KEY_LEFT)==16 && meal_move(16,KEY_RIGHT)==14 && meal_move(16,KEY_LEFT)==15);
     }
     /* Enter plays (in order), Enter again puts back; later plays move up. */
     app_key(app,KEY_ENTER); assert(app_state(app)->mealCount==1 && app_state(app)->meals[0]==1);
-    assert(row_has(hw,3,"PLAYED #1") && row_has(hw,17,"PLAYED #1") && row_has(hw,4,"15/16 left") && row_has(hw,24,"Enter:Put back  Space/Esc:Back"));
+    assert(row_has(hw,3,"PLAYED #1") && row_has(hw,17,"PLAYED #1") && row_has(hw,4,"16/17 left") && row_has(hw,24,"Enter:Put back  Space/Esc:Back"));
     app_key(app,KEY_RIGHT); app_key(app,KEY_ENTER); assert(row_has(hw,3,"PLAYED #2"));
-    app_key(app,KEY_LEFT); app_key(app,KEY_ENTER); assert(!row_has(hw,3,"PLAYED") && row_has(hw,4,"15/16 left"));
+    app_key(app,KEY_LEFT); app_key(app,KEY_ENTER); assert(!row_has(hw,3,"PLAYED") && row_has(hw,4,"16/17 left"));
     assert(app_state(app)->mealCount==1 && app_state(app)->meals[0]==2 && app_state(app)->meals[1]==0);
     assert(!exists(pa)); /* saved when the planner closes */
     app_key(app,' '); assert(app_screen(app)==SCR_HOME);
@@ -1338,13 +1340,13 @@ static void check_meal_planner(const char *dir){
     app_key(app,' '); assert(row_has(hw,4,"Drinks 1/6")); app_key(app,KEY_ENTER); app_key(app,KEY_ESCAPE);
     assert(app_screen(app)==SCR_HOME); slurp(pb,jbuf,sizeof(jbuf)); assert(strstr(jbuf,"\"meals\":{\"played\":[2,0]},"));
     app_key(app,' '); assert(row_has(hw,4,"Drinks 2/6")); app_key(app,KEY_ESCAPE);
-    {   /* A full deck opens on card 0; a 17th card is ignored. */
+    {   /* A full deck opens on card 0; an 18th card (index 17) is ignored. */
         unsigned c; static State s; state_init(&s);
         for(c=0;c<MEAL_CARD_COUNT;c++) meal_toggle(&s,c);
-        assert(s.mealCount==MEAL_CARD_COUNT && meal_first_unplayed(&s)==0 && meal_play_position(&s,15)==16);
+        assert(s.mealCount==MEAL_CARD_COUNT && meal_first_unplayed(&s)==0 && meal_play_position(&s,15)==16 && meal_play_position(&s,16)==17);
         meal_toggle(&s,MEAL_CARD_COUNT); assert(s.mealCount==MEAL_CARD_COUNT);
-        meal_toggle(&s,0); assert(s.mealCount==15 && s.meals[0]==1 && s.meals[14]==15 && meal_first_unplayed(&s)==0);
-        meal_toggle(&s,0); assert(meal_play_position(&s,0)==16 && meal_first_unplayed(&s)==0);
+        meal_toggle(&s,0); assert(s.mealCount==16 && s.meals[0]==1 && s.meals[14]==15 && s.meals[15]==16 && meal_first_unplayed(&s)==0);
+        meal_toggle(&s,0); assert(meal_play_position(&s,0)==17 && meal_first_unplayed(&s)==0);
     }
     /* Closing the day deals a new deck. */
     app_key(app,'0'); type_text(app,"\b\b\b\b\b\b\b\b\b\b2026-11-16"); app_key(app,KEY_ENTER);
@@ -1379,7 +1381,7 @@ static void check_meal_planner(const char *dir){
     /* French: names, portions and labels in CP437. */
     choose_language(app,1); app_key(app,KEY_ESCAPE); assert(app_state(app)->language==LANG_FR);
     fake_open_result=MEALS_NO_EGA; app_key(app,' ');
-    assert(row_has(hw,3,"PLANIFICATEUR DE REPAS") && row_has(hw,4,"Boissons 2/6") && row_has(hw,4,"15/16 restantes"));
+    assert(row_has(hw,3,"PLANIFICATEUR DE REPAS") && row_has(hw,4,"Boissons 2/6") && row_has(hw,4,"16/17 restantes"));
     assert(text_card_shows(hw,"Caf\202 (Noir)","1 tasse") && row_has(hw,21,"Pas d'\202cran couleur EGA/CGA : planificateur en mode texte"));
     assert(row_has(hw,24,"Entr\202e:Jouer  Espace/\220chap:Retour") && row_has(hw,22,"<- -> Carte   Haut/Bas Rang\202e"));
     app_key(app,KEY_DOWN); assert(text_card_shows(hw,"Wrap fromage l\202ger","1 wrap"));
@@ -1401,15 +1403,15 @@ static void check_meal_planner(const char *dir){
     fresh_dir(dir); copy_file("tests/fixtures/picocalc_custom.jsn",pb);
     hw=plat_host_create(0); app_init(app,hw); app_start(app);
     if(app_screen(app)==SCR_REMINDER_POPUP) app_key(app,KEY_ENTER);
-    app_key(app,' '); assert(row_has(hw,4,"Boissons 2/6") && row_has(hw,4,"13/16 restantes")); /* card 0 is played */
+    app_key(app,' '); assert(row_has(hw,4,"Boissons 2/6") && row_has(hw,4,"14/17 restantes")); /* card 0 is played */
     app_key(app,KEY_RIGHT); app_key(app,KEY_ENTER);                         /* play 2 */
     app_key(app,KEY_LEFT); app_key(app,KEY_LEFT); assert(row_has(hw,3,"JOU\220E #2")); app_key(app,KEY_ENTER); /* put back 0 */
     app_key(app,KEY_DOWN); app_key(app,KEY_RIGHT); app_key(app,KEY_RIGHT); app_key(app,KEY_RIGHT);
     assert(text_card_shows(hw,"Biscuit","1 portion")); app_key(app,KEY_ENTER);  /* play 9 */
-    app_key(app,KEY_DOWN); app_key(app,KEY_LEFT); assert(row_has(hw,4,"Extra 1/2")); app_key(app,KEY_ENTER); /* play 14 */
+    app_key(app,KEY_DOWN); app_key(app,KEY_LEFT); app_key(app,KEY_LEFT); assert(row_has(hw,4,"Extra 1/3")); app_key(app,KEY_ENTER); /* play 14 */
     app_key(app,KEY_RIGHT); assert(row_has(hw,3,"JOU\220E #2")); app_key(app,KEY_ENTER); /* put back 15 */
     app_key(app,KEY_UP); app_key(app,KEY_LEFT); app_key(app,KEY_LEFT); assert(text_card_shows(hw,"Soupe","1 bol")); app_key(app,KEY_ENTER); /* play 13 */
-    assert(row_has(hw,3,"JOU\220E #5") && row_has(hw,4,"11/16 restantes"));
+    assert(row_has(hw,3,"JOU\220E #5") && row_has(hw,4,"12/17 restantes"));
     app_key(app,' '); assert(app_screen(app)==SCR_HOME && same_file("tests/fixtures/picocalc_meals.jsn",pa));
     /* LPS-DOS-115-CHG08: and the CSV written on leaving is the PicoCalc's. */
     {   char csv[256]; sprintf(csv,"%s/EXPORT/MP261114.CSV",dir);
@@ -1472,14 +1474,14 @@ static void check_cga_fold(const char *dir){
     app_key(app,' '); assert(app_screen(app)==SCR_MEAL_PLANNER);
     fold_host_row(hw,0,o,orev); assert(!strncmp(o+10,"LPS COMPANION v1.16",19) && orev[0] && orev[39]);
     fold_host_row(hw,3,o,orev); assert(!strcmp(o,"MEAL PLANNER                            "));
-    fold_host_row(hw,4,o,orev); assert(!strcmp(o,"Drinks 1/6                    16/16 left"));
+    fold_host_row(hw,4,o,orev); assert(!strcmp(o,"Drinks 1/6                    17/17 left"));
     fold_host_row(hw,22,o,orev); assert(!strcmp(o,"        <- -> Card   Up/Down Row        "));
     fold_host_row(hw,24,o,orev); assert(!strcmp(o,"       Enter:Play  Space/Esc:Back       ") && orev[0] && orev[39]);
     app_key(app,KEY_ENTER); fold_host_row(hw,3,o,orev); assert(!strcmp(o,"MEAL PLANNER                   PLAYED #1"));
     app_key(app,' '); choose_language(app,1); app_key(app,KEY_ESCAPE); assert(app_state(app)->language==LANG_FR);
     app_key(app,' '); app_key(app,KEY_LEFT); /* opens on the first unplayed card */
     fold_host_row(hw,3,o,orev); assert(!strcmp(o,"PLANIFICATEUR DE REPAS          JOU\220E #1"));
-    fold_host_row(hw,4,o,orev); assert(!strcmp(o,"Boissons 1/6             15/16 restantes"));
+    fold_host_row(hw,4,o,orev); assert(!strcmp(o,"Boissons 1/6             16/17 restantes"));
     fold_host_row(hw,24,o,orev); assert(!strcmp(o,"  Entr\202e:Remettre  Espace/\220chap:Retour  "));
     app_key(app,' '); assert(app_screen(app)==SCR_HOME);
     /* LPS-DOS-115-CHG14: no MEALSCGA.DAT on CGA: graphics card without picture,
@@ -1543,6 +1545,7 @@ static void check_cga_grey(void){
         n=lps_played_label(b,1,pos); assert(n==strlen(b) && (n+2)*8<=160);
     }
     assert(lps_played_label(b,0,16)==10 && !strcmp(b,"PLAYED #16") && lps_played_label(b,1,16)==9);
+    assert(lps_played_label(b,0,17)==10 && !strcmp(b,"PLAYED #17") && lps_played_label(b,1,17)==9);
 }
 static void check_meal_csv(const char *dir){
     static unsigned char store[16384]; static State st; App *app=(App*)store; Platform *hw;
@@ -1562,8 +1565,9 @@ static void check_meal_csv(const char *dir){
     assert(field_is("a,b","\"a,b\"") && field_is("say \"hi\"","\"say \"\"hi\"\"\"") && field_is("two\nlines","\"two\nlines\""));
     assert(field_is("Th\303\251 \303\240 la menthe","Th\303\251 \303\240 la menthe"));
     {   char b[40]; size_t u=0; assert(!meal_csv_field(b,4,&u,"abcd") && meal_csv_field(b,5,&u,"abcd") && u==4);
-        state_init(&st); for(i=0;i<MEAL_CARD_COUNT;i++) meal_toggle(&st,i);
-        assert(st.mealCount==16 && meal_csv_text(&st,b,sizeof(b))==0 && meal_csv_text(&st,jbuf,449)==448 && meal_csv_text(&st,jbuf,448)==0); }
+        state_init(&st); for(i=0;i<16;i++) meal_toggle(&st,i);
+        assert(st.mealCount==16 && meal_csv_text(&st,b,sizeof(b))==0 && meal_csv_text(&st,jbuf,449)==448 && meal_csv_text(&st,jbuf,448)==0);
+        meal_toggle(&st,16); assert(st.mealCount==17); n=meal_csv_text(&st,jbuf,sizeof(jbuf)); assert(n==465 && meal_csv_text(&st,b,sizeof(b))==0 && meal_csv_text(&st,jbuf,465)==0 && meal_csv_text(&st,jbuf,466)==465); }
     for(i=0;i<MEAL_CARD_COUNT;i++){ const char *p; for(p=MEAL_DECK[i].en;*p;p++) assert((unsigned char)*p<0x80); }
     /* All 16 cards, from a PicoCalc save: the same bytes as the PicoCalc's file. */
     fresh_dir(dir); jpath(pa,dir,"SAVE_A.JSN"); jpath(ex,dir,"EXPORT");
@@ -1616,8 +1620,34 @@ static void check_meal_csv(const char *dir){
     app_key(app,' '); app_key(app,KEY_ESCAPE); assert(!exists(next) && file_is(csv,MCSV_HEAD "1,Drinks,Coffee (Latte),1 mug\r\n"));
     app_key(app,' '); app_key(app,KEY_RIGHT); app_key(app,KEY_ENTER); app_key(app,' ');
     assert(file_is(next,MCSV_HEAD "1,Drinks,Coffee (Black),1 cup\r\n"));
+    /* LPS117-FEAT02-CHG03: a v1.16 save (16 cards in played, no index 16)
+     * loads with the third Extra present and unplayed; rewriting it is
+     * byte-identical to the fixture. A save that has played card 16
+     * round-trips in v1.17. v1.16 DOS and PicoCalc still parse with
+     * MEAL_CARD_COUNT 16, so that save is SAVE_DAMAGED there (writes
+     * blocked). sizeof(State) stays 6396: the extra meals[] byte fills
+     * the padding before hiddenHome. */
+    assert(sizeof(State)==6396);
+    {   char outp[300]; uint32_t check=0, gen2=0; State st2;
+        fresh_dir(dir); jpath(pa,dir,"SAVE_A.JSN"); jpath(outp,dir,"OUT.JSN");
+        copy_file("tests/fixtures/picocalc_meals_all.jsn",pa);
+        assert(jsave_read(pa,&st,&gen,&check)==SAVE_VALID);
+        assert(st.mealCount==16 && meal_play_position(&st,16)==0 && meal_first_unplayed(&st)==16);
+        assert(jsave_write(outp,&st,gen,&check) && same_file("tests/fixtures/picocalc_meals_all.jsn",outp));
+        copy_file("tests/fixtures/picocalc_meals.jsn",pa);
+        assert(jsave_read(pa,&st,&gen,&check)==SAVE_VALID && st.mealCount==5 && meal_play_position(&st,16)==0);
+        assert(jsave_write(outp,&st,gen,&check) && same_file("tests/fixtures/picocalc_meals.jsn",outp));
+        meal_toggle(&st,16);
+        assert(st.mealCount==6 && meal_play_position(&st,16)==6);
+        assert(jsave_write(outp,&st,gen,&check));
+        n=slurp(outp,jbuf,sizeof(jbuf)); assert(n && strstr(jbuf,",16]") && strstr(jbuf,"\"played\":"));
+        assert(jsave_read(outp,&st2,&gen2,&check)==SAVE_VALID);
+        assert(gen2==gen && st2.mealCount==6 && meal_play_position(&st2,16)==6);
+        assert(jsave_write(pa,&st2,gen2,&check) && same_file(outp,pa));
+        /* v1.16 bound: any played index >= 16 would have failed the parse. */
+        assert(st2.meals[5]==16);
+    }
 }
-
 /* ---- LPS-DOS-115-CHG09: TAB/SPACE from any screen, as PicoCalc
  * LPS-115-CHG02/02b (its tests/overlay_keys_test.cpp, section by section). */
 static unsigned ov_exports, ov_saves;
@@ -2044,7 +2074,7 @@ static void check_full_date(const char *dir){
     assert(row_has(hw,6,"KANBAN") && row_has(hw,7,"No focused card"));
     assert(row_spaces(hw,8));
     assert(row_has(hw,9,"MEAL PLANNER"));
-    assert(row_has(hw,10,"Drinks: 0/6") && row_has(hw,11,"Food: 0/8") && row_has(hw,12,"Extra: 0/2"));
+    assert(row_has(hw,10,"Drinks: 0/6") && row_has(hw,11,"Food: 0/8") && row_has(hw,12,"Extra: 0/3"));
     assert(row_has(hw,13,"Next: Light Cheese Wrap (Coffee (Latte))"));
     assert(row_has(hw,15,"ACTIVITIES") && row_has(hw,16,"No activity"));
     app_key(app,KEY_ESCAPE); assert(app_screen(app)==SCR_HOME);
@@ -2059,7 +2089,7 @@ static void check_full_date(const char *dir){
     assert(row_has(hw,6,"KANBAN") && row_has(hw,7,"Aucune carte en focus"));
     assert(row_spaces(hw,8));
     assert(row_has(hw,9,"PLANIFICATEUR DE REPAS"));
-    assert(row_has(hw,10,"Boissons : 0/6") && row_has(hw,11,"Nourriture : 0/8") && row_has(hw,12,"Extra : 0/2"));
+    assert(row_has(hw,10,"Boissons : 0/6") && row_has(hw,11,"Nourriture : 0/8") && row_has(hw,12,"Extra : 0/3"));
     assert(row_has(hw,13,"Prochain : Wrap fromage léger (Café (Latte))"));
     assert(any_row(hw,"ACTIVIT") && row_has(hw,16,"Aucune activité"));
     french_screen_ok(hw,"daily review full date");
@@ -2115,7 +2145,7 @@ static void check_daily_review_layout(const char *dir){
     assert(row_has(hw,7,"  Write docs") && row_has(hw,8,"  Fix bike"));
     assert(row_spaces(hw,9));
     assert(row_has(hw,10,"MEAL PLANNER"));
-    assert(row_has(hw,11,"Drinks: 3/6") && row_has(hw,12,"Food: 4/8") && row_has(hw,13,"Extra: 0/2"));
+    assert(row_has(hw,11,"Drinks: 3/6") && row_has(hw,12,"Food: 4/8") && row_has(hw,13,"Extra: 0/3"));
     assert(row_has(hw,14,"Next: Light Cheese Wrap (Tea)"));
     assert(row_has(hw,16,"ACTIVITIES"));
     assert(row_has(hw,17,"  Walk") && row_has(hw,18,"  Bible") && row_has(hw,19,"  Sport"));
@@ -2150,7 +2180,7 @@ static void check_daily_review_layout(const char *dir){
     assert(row_has(hw,7,"  Write docs") && row_has(hw,8,"  Fix bike"));
     assert(row_spaces(hw,9));
     assert(row_has(hw,10,"PLANIFICATEUR DE REPAS"));
-    assert(row_has(hw,11,"Boissons : 6/6") && row_has(hw,12,"Nourriture : 8/8") && row_has(hw,13,"Extra : 0/2"));
+    assert(row_has(hw,11,"Boissons : 6/6") && row_has(hw,12,"Nourriture : 8/8") && row_has(hw,13,"Extra : 0/3"));
     assert(row_has(hw,14,"Prochain : -- (--)"));
     assert(row_has(hw,17,"  Marche") && row_has(hw,18,"  Bible") && row_has(hw,19,"  Sport"));
     french_screen_ok(hw,"daily review layout FR");

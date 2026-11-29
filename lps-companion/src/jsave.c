@@ -366,6 +366,9 @@ static int read_state(State *s){
                 s->mealCount=0;
                 while((r=element(&ast,&t))>0){
                     unsigned i;
+                    /* Index 16 (the third Extra) is valid from v1.17. A v1.16
+                     * DOS or PicoCalc parser still uses MEAL_CARD_COUNT 16, so a
+                     * save with 16 in "played" is SAVE_DAMAGED there (writes blocked). */
                     if(t!=T_NUMBER||!J.integer||J.number>=MEAL_CARD_COUNT) return 0;
                     for(i=0;i<s->mealCount;i++) if(s->meals[i]==J.number) return 0; /* each card once */
                     s->meals[s->mealCount++]=(uint8_t)J.number;

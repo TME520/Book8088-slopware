@@ -33,7 +33,7 @@ typedef uint64_t lps_tick_t;
 #define LEGACY_ACTIVITY_COUNT 16
 #define LEGACY_ACTIVITY_MASK 0xFFFFu
 #define DAY_SLOTS (HISTORY_LENGTH+1) /* today + history, for the frozen day names */
-#define MEAL_CARD_COUNT 16 /* Meal Planner deck (LPS-DOS-115-CHG07, PicoCalc LPS-114-CHG01) */
+#define MEAL_CARD_COUNT 17 /* Meal Planner deck (LPS117-FEAT02-CHG03: 6 drinks, 8 foods, 3 Extra) */
 /* Bit i of a 32-bit flag word, with 16-bit shifts only (32-bit shifts by a
  * variable count are slow loops on the 8088). */
 #define FLAG_BIT(f,i) ((i)<16 ? (((unsigned)((f)&0xffffu)>>(i))&1u) : (((unsigned)((f)>>16)>>((i)-16))&1u))

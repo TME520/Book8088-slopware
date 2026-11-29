@@ -4,8 +4,8 @@
 #include <stdlib.h>
 #include <string.h>
 
-/* The PicoCalc's MealDeck, in the user's order: 6 drinks, 8 foods, 2 Blank;
- * duplicates are separate cards. */
+/* The PicoCalc's MealDeck, in the user's order: 6 drinks, 8 foods, 3 Extra
+ * (LPS117-FEAT02-CHG03); duplicates are separate cards. File ids stay Blank. */
 const MealCard MEAL_DECK[MEAL_CARD_COUNT]={
     {MEAL_DRINKS,MP_LATTE,"Coffee (Latte)","Café (Latte)","1 mug","1 tasse"},
     {MEAL_DRINKS,MP_BLACK,"Coffee (Black)","Café (Noir)","1 cup","1 tasse"},
@@ -22,9 +22,10 @@ const MealCard MEAL_DECK[MEAL_CARD_COUNT]={
     {MEAL_FOOD,MP_ORANGE,"Orange","Orange","1 medium","1 moyenne"},
     {MEAL_FOOD,MP_SOUP,"Soup","Soupe","1 bowl","1 bol"},
     {MEAL_BLANK,MP_BLANK,"Blank","Blank","?","?"},
+    {MEAL_BLANK,MP_BLANK,"Blank","Blank","?","?"},
     {MEAL_BLANK,MP_BLANK,"Blank","Blank","?","?"}
 };
-const uint8_t MEAL_ROW_FIRST[MEAL_ROW_COUNT+1]={0,6,14,16};
+const uint8_t MEAL_ROW_FIRST[MEAL_ROW_COUNT+1]={0,6,14,17};
 
 const char *meal_row_name(unsigned row, int language){
     /* LPS117-FEAT01-CHG01: on-screen label Extra (FR and EN). The file
@@ -94,7 +95,7 @@ int meal_csv_export(const char *export_dir, const State *s){
         f=fopen(path,"rb"); if(!f) return 1;
         fclose(f);
     }
-    /* Built in the far export buffer and written at once: 16 lines of small
+    /* Built in the far export buffer and written at once: a full deck of small
      * fwrite calls took 144 ms at 8088 speed. */
     n=meal_csv_text(s,lps_buf->ics,sizeof(lps_buf->ics));
     f=fopen(path,"wb"); if(!f) return 0;
