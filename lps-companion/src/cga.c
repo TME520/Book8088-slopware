@@ -166,7 +166,7 @@ void cga_card(const MealView *v, const uint8_t *picture){
     centred(CARD_Y+3,v->rowName,0,INK_EDGE);
     if(picture) art_picture(picture);
     else art_box();
-    if(blank && !picture) centred(ART_Y+ART_H/2-(played?28:4),"~ Blank ~",INK_EDGE,0); /* clear of PLAYED #n */
+    if(blank && !picture) centred(ART_Y+ART_H/2-(played?28:4),"~ Extra ~",INK_EDGE,0); /* clear of PLAYED #n */
     else {
         int n=(int)strlen(v->portion), rw=n*8+24, rx, j;
         if(rw<96) rw=96;

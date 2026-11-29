@@ -1316,9 +1316,9 @@ static void check_meal_planner(const char *dir){
     app_key(app,KEY_RIGHT); assert(row_has(hw,4,"Drinks 1/6"));
     app_key(app,KEY_DOWN); assert(row_has(hw,4,"Food 1/8") && text_card_shows(hw,"Light Cheese Wrap","1 wrap"));
     app_key(app,KEY_LEFT); assert(row_has(hw,4,"Food 8/8") && text_card_shows(hw,"Soup","1 bowl"));
-    app_key(app,KEY_DOWN); assert(row_has(hw,4,"Blank 2/2") && row_has(hw,13,"~  Blank  ~") && !row_has(hw,14,"["));
+    app_key(app,KEY_DOWN); assert(row_has(hw,4,"Extra 2/2") && row_has(hw,13,"~  Extra  ~") && !row_has(hw,14,"["));
     app_key(app,KEY_DOWN); assert(row_has(hw,4,"Drinks 2/6") && text_card_shows(hw,"Coffee (Black)","1 cup"));
-    app_key(app,KEY_UP); assert(row_has(hw,4,"Blank 2/2"));
+    app_key(app,KEY_UP); assert(row_has(hw,4,"Extra 2/2"));
     app_key(app,KEY_UP); assert(row_has(hw,4,"Food 2/8"));
     app_key(app,KEY_UP); assert(row_has(hw,4,"Drinks 2/6"));
     {   unsigned c, k; static const int keys[4]={KEY_LEFT,KEY_RIGHT,KEY_UP,KEY_DOWN};
@@ -1406,7 +1406,7 @@ static void check_meal_planner(const char *dir){
     app_key(app,KEY_LEFT); app_key(app,KEY_LEFT); assert(row_has(hw,3,"JOU\220E #2")); app_key(app,KEY_ENTER); /* put back 0 */
     app_key(app,KEY_DOWN); app_key(app,KEY_RIGHT); app_key(app,KEY_RIGHT); app_key(app,KEY_RIGHT);
     assert(text_card_shows(hw,"Biscuit","1 portion")); app_key(app,KEY_ENTER);  /* play 9 */
-    app_key(app,KEY_DOWN); app_key(app,KEY_LEFT); assert(row_has(hw,4,"Blank 1/2")); app_key(app,KEY_ENTER); /* play 14 */
+    app_key(app,KEY_DOWN); app_key(app,KEY_LEFT); assert(row_has(hw,4,"Extra 1/2")); app_key(app,KEY_ENTER); /* play 14 */
     app_key(app,KEY_RIGHT); assert(row_has(hw,3,"JOU\220E #2")); app_key(app,KEY_ENTER); /* put back 15 */
     app_key(app,KEY_UP); app_key(app,KEY_LEFT); app_key(app,KEY_LEFT); assert(text_card_shows(hw,"Soupe","1 bol")); app_key(app,KEY_ENTER); /* play 13 */
     assert(row_has(hw,3,"JOU\220E #5") && row_has(hw,4,"11/16 restantes"));
@@ -2044,7 +2044,7 @@ static void check_full_date(const char *dir){
     assert(row_has(hw,6,"KANBAN") && row_has(hw,7,"No focused card"));
     assert(row_spaces(hw,8));
     assert(row_has(hw,9,"MEAL PLANNER"));
-    assert(row_has(hw,10,"Drinks: 0/6") && row_has(hw,11,"Food: 0/8") && row_has(hw,12,"Blank: 0/2"));
+    assert(row_has(hw,10,"Drinks: 0/6") && row_has(hw,11,"Food: 0/8") && row_has(hw,12,"Extra: 0/2"));
     assert(row_has(hw,13,"Next: Light Cheese Wrap (Coffee (Latte))"));
     assert(row_has(hw,15,"ACTIVITIES") && row_has(hw,16,"No activity"));
     app_key(app,KEY_ESCAPE); assert(app_screen(app)==SCR_HOME);
@@ -2059,7 +2059,7 @@ static void check_full_date(const char *dir){
     assert(row_has(hw,6,"KANBAN") && row_has(hw,7,"Aucune carte en focus"));
     assert(row_spaces(hw,8));
     assert(row_has(hw,9,"PLANIFICATEUR DE REPAS"));
-    assert(row_has(hw,10,"Boissons : 0/6") && row_has(hw,11,"Nourriture : 0/8") && row_has(hw,12,"Blank : 0/2"));
+    assert(row_has(hw,10,"Boissons : 0/6") && row_has(hw,11,"Nourriture : 0/8") && row_has(hw,12,"Extra : 0/2"));
     assert(row_has(hw,13,"Prochain : Wrap fromage léger (Café (Latte))"));
     assert(any_row(hw,"ACTIVIT") && row_has(hw,16,"Aucune activité"));
     french_screen_ok(hw,"daily review full date");
@@ -2115,7 +2115,7 @@ static void check_daily_review_layout(const char *dir){
     assert(row_has(hw,7,"  Write docs") && row_has(hw,8,"  Fix bike"));
     assert(row_spaces(hw,9));
     assert(row_has(hw,10,"MEAL PLANNER"));
-    assert(row_has(hw,11,"Drinks: 3/6") && row_has(hw,12,"Food: 4/8") && row_has(hw,13,"Blank: 0/2"));
+    assert(row_has(hw,11,"Drinks: 3/6") && row_has(hw,12,"Food: 4/8") && row_has(hw,13,"Extra: 0/2"));
     assert(row_has(hw,14,"Next: Light Cheese Wrap (Tea)"));
     assert(row_has(hw,16,"ACTIVITIES"));
     assert(row_has(hw,17,"  Walk") && row_has(hw,18,"  Bible") && row_has(hw,19,"  Sport"));
@@ -2150,7 +2150,7 @@ static void check_daily_review_layout(const char *dir){
     assert(row_has(hw,7,"  Write docs") && row_has(hw,8,"  Fix bike"));
     assert(row_spaces(hw,9));
     assert(row_has(hw,10,"PLANIFICATEUR DE REPAS"));
-    assert(row_has(hw,11,"Boissons : 6/6") && row_has(hw,12,"Nourriture : 8/8") && row_has(hw,13,"Blank : 0/2"));
+    assert(row_has(hw,11,"Boissons : 6/6") && row_has(hw,12,"Nourriture : 8/8") && row_has(hw,13,"Extra : 0/2"));
     assert(row_has(hw,14,"Prochain : -- (--)"));
     assert(row_has(hw,17,"  Marche") && row_has(hw,18,"  Bible") && row_has(hw,19,"  Sport"));
     french_screen_ok(hw,"daily review layout FR");
@@ -2169,7 +2169,7 @@ static void check_daily_review_layout(const char *dir){
     assert(row_spaces(hw,6));
     assert(!any_row(hw,"KANBAN") && !any_row(hw,"Write docs") && !any_row(hw,"Fix bike"));
     assert(row_has(hw,7,"PLANIFICATEUR DE REPAS"));
-    assert(any_row(hw,"Boissons : --") && any_row(hw,"Nourriture : --") && any_row(hw,"Blank : --") && any_row(hw,"Prochain : --"));
+    assert(any_row(hw,"Boissons : --") && any_row(hw,"Nourriture : --") && any_row(hw,"Extra : --") && any_row(hw,"Prochain : --"));
     assert(any_row(hw,"  Marche") && any_row(hw,"  Bible") && any_row(hw,"  Sport"));
 
     /* CGA 40-col fold (planner graphics only; Daily Review stays 80-col text).
@@ -2374,7 +2374,7 @@ static void check_archive_daily_review(const char *dir){
     assert(any_row(hw,"ARCHIVED DAY - READ ONLY"));
     assert(row_has(hw,5,"Actual weight: -- Kg"));
     assert(row_spaces(hw,6) && row_has(hw,7,"MEAL PLANNER"));
-    assert(!any_row(hw,"KANBAN") && any_row(hw,"Drinks: --") && any_row(hw,"Food: --") && any_row(hw,"Blank: --") && any_row(hw,"Next: --"));
+    assert(!any_row(hw,"KANBAN") && any_row(hw,"Drinks: --") && any_row(hw,"Food: --") && any_row(hw,"Extra: --") && any_row(hw,"Next: --"));
     assert(row_has(hw,13,"ACTIVITIES") && row_has(hw,14,"No activity"));
     app_key(app,KEY_TAB); assert(app_screen(app)==SCR_DAILY_REVIEW && row_has(hw,23,"Archived day: read-only"));
     app_key(app,' '); assert(app_screen(app)==SCR_DAILY_REVIEW && row_has(hw,23,"Archived day: read-only"));

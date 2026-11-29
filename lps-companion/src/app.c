@@ -1278,7 +1278,7 @@ static void text_card(App *a, const MealView *v){
     card_line(a,7,v->rowName,1);
     card_rule(a,8,'\xc3','\xb4');
     for(r=9;r<19;r++) card_line(a,r,"",0);
-    if(v->row==MEAL_BLANK) card_line(a,13,"~  Blank  ~",0);
+    if(v->row==MEAL_BLANK) card_line(a,13,"~  Extra  ~",0);
     else {
         card_line(a,12,v->name,0);
         sprintf(b,"[ %s ]",v->portion); card_line(a,14,b,0);
